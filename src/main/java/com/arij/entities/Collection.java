@@ -9,13 +9,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 @Entity
 public class Collection {
 	@Id
@@ -23,20 +16,27 @@ public class Collection {
 	private Long idCol;
 	private String nomCol;
 	private String descriptionCol;
-	
+
 	@JsonIgnore
 	@OneToMany(mappedBy = "collection")
 	private List<Vetement> vetements;
-	
-	
+
+	public Collection() {
+	}
+
+	public Collection(Long idCol, String nomCol, String descriptionCol, List<Vetement> vetements) {
+		this.idCol = idCol;
+		this.nomCol = nomCol;
+		this.descriptionCol = descriptionCol;
+		this.vetements = vetements;
+	}
+
 	public Collection(Long idCol, String nomCol, String descriptionCol) {
 		this.idCol = idCol;
 		this.nomCol = nomCol;
 		this.descriptionCol = descriptionCol;
 	}
-	public Collection() {
 
-	}
 	public Long getIdCol() {
 		return idCol;
 	}

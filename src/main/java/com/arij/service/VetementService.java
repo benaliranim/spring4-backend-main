@@ -2,7 +2,6 @@ package com.arij.service;
 
 import java.util.List;
 
-
 import com.arij.entities.Collection;
 import com.arij.entities.Vetement;
 
@@ -14,7 +13,7 @@ public interface VetementService  {
 	Vetement getVetement(Long id);
 	List<Vetement> getAllVetements();
 	List<Vetement> findByNomVetement(String nom);
-	List<Vetement> findByNomVetementContains (String nom); 
+	List<Vetement> findByNomVetementContains (String nom);
 	List<Vetement> findByNomPrix(String nom, Double prix);
 	List<Vetement> findByCollection(Collection collection);
 	List<Vetement> findByCollectionIdCol(Long id);
@@ -22,5 +21,6 @@ public interface VetementService  {
 	List<Vetement> trierVetementsNomsPrix ();
     Collection saveCollection(Collection collection);
     Collection updateCollection(Collection collection);
+    void updateImagePath(Long id, String imagePath);
 
 }

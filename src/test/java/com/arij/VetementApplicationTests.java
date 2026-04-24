@@ -1,6 +1,6 @@
 package com.arij;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -8,19 +8,31 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import com.arij.entities.Collection;
+import com.arij.entities.Image;
 import com.arij.entities.Vetement;
-import com.arij.repos.vetementRepository;
+import com.arij.repos.ImageRepository;
+import com.arij.repos.VetementRepository;
 
 
 @SpringBootTest
 class VetementApplicationTests {
 
 	@Autowired
-	private vetementRepository vetementRepository;
+	private VetementRepository vetementRepository;
+
+	@Autowired
+	ImageRepository imageRepository;
+
 	@Test
 	public void testCreateVetement() {
-	Vetement vet = new Vetement("Robe D'été",228.500,"robe@gmail.com",new Date());
-	vetementRepository.save(vet);
+	    // Récupérer une image déjà en base
+	    Image image = imageRepository.findById(1L)
+	        .orElseThrow(() -> new RuntimeException("Image introuvable"));
+
+	    Vetement vet = new Vetement("Robe D'été", 228.500, "robe@gmail.com",LocalDate.now());
+	    vet.setImage(image); // ← associer l'image
+
+	    vetementRepository.save(vet);
 	}
 	@Test
 	public void testFindVetement()

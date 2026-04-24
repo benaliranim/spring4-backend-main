@@ -11,8 +11,8 @@ import com.arij.entities.Collection;
 
 
 public interface CollectionRepository  extends JpaRepository<Collection, Long>{
- 
-	
-	
-	
+
+
+
+
 }
