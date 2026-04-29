@@ -1,4 +1,4 @@
-package com.arij.service;
+package com.ranim.service;
 
 import java.io.IOException;
 import java.util.List;
@@ -10,10 +10,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.arij.entities.Image;
-import com.arij.entities.Vetement;
-import com.arij.repos.ImageRepository;
-import com.arij.repos.VetementRepository;
+import com.ranim.entities.Image;
+import com.ranim.entities.Meuble;
+import com.ranim.repos.ImageRepository;
+import com.ranim.repos.MeubleRepository;
 
 
 @Service
@@ -23,10 +23,10 @@ public class ImageServiceImpl implements ImageService {
 	 ImageRepository imageRepository;
 
 	@Autowired
-	VetementService vetementService;
+	MeubleService MeubleService;
 	
 	@Autowired
-	VetementRepository vetementRepository;
+	MeubleRepository MeubleRepository;
 
 	@Override
 	public Image uplaodImage(MultipartFile file) throws IOException {
@@ -70,18 +70,19 @@ public class ImageServiceImpl implements ImageService {
 	
 	@Override
 	public Image uplaodImageVet(MultipartFile file, Long idVet) throws IOException {
-	    Vetement v = new Vetement();
-	    v.setIdVetement(idVet);
-	    return imageRepository.save(Image.builder()
-	        .name(file.getOriginalFilename())
-	        .type(file.getContentType())
-	        .image(file.getBytes())
-	        .vetement(v).build());
+	    Meuble v = new Meuble();
+	    v.setIdMeuble(idVet);
+	    Image image = new Image();
+	    image.setName(file.getOriginalFilename());
+	    image.setType(file.getContentType());
+	    image.setImage(file.getBytes());
+	    image.setMeuble(v);
+	    return imageRepository.save(image);
 	}
 
 	@Override
 	public List<Image> getImagesParVet(Long vetId) {
-	    Vetement v = vetementRepository.findById(vetId).get();
+	    Meuble v = MeubleRepository.findById(vetId).get();
 	    return v.getImages();
 	}
 

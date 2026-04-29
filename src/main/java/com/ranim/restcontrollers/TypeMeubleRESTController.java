@@ -1,4 +1,4 @@
-package com.arij.restcontrollers;
+package com.ranim.restcontrollers;
 
 import java.util.List;
 
@@ -9,22 +9,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.arij.entities.Collection;
-import com.arij.repos.CollectionRepository;
+import com.ranim.entities.TypeMeuble;
+import com.ranim.repos.TypeMeubleRepository;
 
 @RestController
 @RequestMapping("/api/col")
 @CrossOrigin("*")
-public class CollectionRESTController {
+public class TypeMeubleRESTController {
 @Autowired
-CollectionRepository collectionRepository;
+TypeMeubleRepository TypeMeubleRepository;
 @RequestMapping(method=RequestMethod.GET)
-public List<Collection> getAllCategories()
+public List<TypeMeuble> getAllCategories()
 {
-return collectionRepository.findAll();
+return TypeMeubleRepository.findAll();
 }
 @RequestMapping(value="/{id}",method = RequestMethod.GET)
-public Collection getCollectionById(@PathVariable("id") Long id) {
-return collectionRepository.findById(id).get();
+public TypeMeuble getTypeMeubleById(@PathVariable("id") Long id) {
+return TypeMeubleRepository.findById(id).get();
 }
 }

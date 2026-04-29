@@ -1,4 +1,4 @@
-package com.arij.entities;
+package com.ranim.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -37,9 +37,9 @@ public class Image {
 	private byte[] image;
 
 	@ManyToOne
-	@JoinColumn(name = "VETEMENT_ID")
+	@JoinColumn(name = "Meuble_ID")
 	@JsonIgnoreProperties("images")
-	private Vetement vetement;
+	private Meuble Meuble;
 
 
 	public Long getIdImage() {
@@ -74,11 +74,11 @@ public class Image {
 		this.image = image;
 	}
 
-	public Vetement getVetement() {
-		return vetement;
+	public Meuble getMeuble() {
+		return Meuble;
 	}
 
-	public void setVetement(Vetement vetement) {
-		this.vetement = vetement;
+	public void setMeuble(Meuble Meuble) {
+		this.Meuble = Meuble;
 	}
 }

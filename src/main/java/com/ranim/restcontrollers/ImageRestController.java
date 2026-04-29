@@ -1,4 +1,4 @@
-package com.arij.restcontrollers;
+package com.ranim.restcontrollers;
 
 import java.io.IOException;
 import java.util.List;
@@ -17,10 +17,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import org.springframework.http.MediaType;
 
-import com.arij.entities.Image;
-import com.arij.entities.Vetement;
-import com.arij.service.ImageService;
-import com.arij.service.VetementService;
+import com.ranim.entities.Image;
+import com.ranim.entities.Meuble;
+import com.ranim.service.ImageService;
+import com.ranim.service.MeubleService;
 @RestController
 @RequestMapping("/api/image")
 @CrossOrigin(origins = "*")
@@ -28,7 +28,7 @@ public class ImageRestController {
     @Autowired
     ImageService imageService;
     @Autowired
-    VetementService vetementService;
+    MeubleService MeubleService;
 
     @RequestMapping(value = "/uploadFS/{id}", method = RequestMethod.POST)
     public void uploadImageFS(@RequestParam("image") MultipartFile file,
@@ -44,7 +44,7 @@ public class ImageRestController {
         );
 
         // 2️⃣ Mettre à jour UNIQUEMENT imagePath — sans toucher à Hibernate session
-        vetementService.updateImagePath(id, id + ".jpg");
+        MeubleService.updateImagePath(id, id + ".jpg");
     }
 
     // ← Décommenté
@@ -84,7 +84,7 @@ public class ImageRestController {
     	    method = RequestMethod.GET,
     	    produces = org.springframework.http.MediaType.IMAGE_JPEG_VALUE)
     	public byte[] getImageFS(@PathVariable("id") Long id) throws IOException {
-    	    Vetement v = vetementService.getVetement(id);
+    	    Meuble v = MeubleService.getMeuble(id);
     	    
     	    if (v.getImagePath() == null) {
     	        return new byte[0];

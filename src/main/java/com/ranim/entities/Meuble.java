@@ -1,4 +1,4 @@
-package com.arij.entities;
+package com.ranim.entities;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,46 +14,46 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 
 @Entity
-public class Vetement {
+public class Meuble {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idVetement;
+    private Long idMeuble;
 
-    @OneToMany(mappedBy = "vetement")
-    @JsonIgnoreProperties("vetement")
+    @OneToMany(mappedBy = "Meuble")
+    @JsonIgnoreProperties("Meuble")
     private List<Image> images;
 
     @OneToOne                          // ✅ annotation manquante ajoutée
-    @JsonIgnoreProperties("vetement")  // ✅ éviter boucle infinie JSON
+    @JsonIgnoreProperties("Meuble")  // ✅ éviter boucle infinie JSON
     private Image image;
 
-    private String nomVetement;
-    private Double prixVetement;
+    private String nomMeuble;
+    private Double prixMeuble;
     private String email;
     private LocalDate dateCreation;
     private String imagePath;
 
     @ManyToOne
-    private Collection collection;
+    private TypeMeuble TypeMeuble;
 
-    public Vetement() {}
+    public Meuble() {}
 
-    public Vetement(String nomVetement, Double prixVetement, String email, LocalDate dateCreation) {
-        this.nomVetement = nomVetement;
-        this.prixVetement = prixVetement;
+    public Meuble(String nomMeuble, Double prixMeuble, String email, LocalDate dateCreation) {
+        this.nomMeuble = nomMeuble;
+        this.prixMeuble = prixMeuble;
         this.email = email;
         this.dateCreation = dateCreation;
     }
 
-    public Long getIdVetement() { return idVetement; }
-    public void setIdVetement(Long idVetement) { this.idVetement = idVetement; }
+    public Long getIdMeuble() { return idMeuble; }
+    public void setIdMeuble(Long idMeuble) { this.idMeuble = idMeuble; }
 
-    public String getNomVetement() { return nomVetement; }
-    public void setNomVetement(String nomVetement) { this.nomVetement = nomVetement; }
+    public String getNomMeuble() { return nomMeuble; }
+    public void setNomMeuble(String nomMeuble) { this.nomMeuble = nomMeuble; }
 
-    public Double getPrixVetement() { return prixVetement; }
-    public void setPrixVetement(Double prixVetement) { this.prixVetement = prixVetement; }
+    public Double getPrixMeuble() { return prixMeuble; }
+    public void setPrixMeuble(Double prixMeuble) { this.prixMeuble = prixMeuble; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
@@ -61,8 +61,8 @@ public class Vetement {
     public LocalDate getDateCreation() { return dateCreation; }
     public void setDateCreation(LocalDate dateCreation) { this.dateCreation = dateCreation; }
 
-    public Collection getCollection() { return collection; }
-    public void setCollection(Collection collection) { this.collection = collection; }
+    public TypeMeuble getTypeMeuble() { return TypeMeuble; }
+    public void setTypeMeuble(TypeMeuble TypeMeuble) { this.TypeMeuble = TypeMeuble; }
 
     public List<Image> getImages() { return images; }
     public void setImages(List<Image> images) { this.images = images; }
@@ -75,7 +75,7 @@ public class Vetement {
 
     @Override
     public String toString() {
-        return "Vetement [idVetement=" + idVetement + ", nomVetement=" + nomVetement +
-               ", prixVetement=" + prixVetement + ", dateCreation=" + dateCreation + "]";
+        return "Meuble [idMeuble=" + idMeuble + ", nomMeuble=" + nomMeuble +
+               ", prixMeuble=" + prixMeuble + ", dateCreation=" + dateCreation + "]";
     }
 }
