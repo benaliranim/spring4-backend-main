@@ -34,12 +34,13 @@ public class Image {
 
 	@Column(name = "IMAGE", length = 4048576)
 	@Lob
+	@JsonIgnore
 	private byte[] image;
 
 	@ManyToOne
 	@JoinColumn(name = "Meuble_ID")
-	@JsonIgnoreProperties("images")
-	private Meuble Meuble;
+	@JsonIgnore
+	private Meuble meuble;
 
 
 	public Long getIdImage() {
@@ -75,10 +76,10 @@ public class Image {
 	}
 
 	public Meuble getMeuble() {
-		return Meuble;
+		return meuble;
 	}
 
-	public void setMeuble(Meuble Meuble) {
-		this.Meuble = Meuble;
+	public void setMeuble(Meuble meuble) {
+		this.meuble = meuble;
 	}
 }

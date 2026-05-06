@@ -20,13 +20,15 @@ public class Meuble {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMeuble;
 
-    @OneToMany(mappedBy = "Meuble")
-    @JsonIgnoreProperties("Meuble")
+/*
+    @OneToMany(mappedBy = "meuble")
+    @JsonIgnoreProperties("meuble")
     private List<Image> images;
 
-    @OneToOne                          // ✅ annotation manquante ajoutée
-    @JsonIgnoreProperties("Meuble")  // ✅ éviter boucle infinie JSON
+    @OneToOne
+    @JsonIgnoreProperties("meuble")
     private Image image;
+*/
 
     private String nomMeuble;
     private Double prixMeuble;
@@ -35,7 +37,7 @@ public class Meuble {
     private String imagePath;
 
     @ManyToOne
-    private TypeMeuble TypeMeuble;
+    private TypeMeuble typeMeuble;
 
     public Meuble() {}
 
@@ -61,14 +63,16 @@ public class Meuble {
     public LocalDate getDateCreation() { return dateCreation; }
     public void setDateCreation(LocalDate dateCreation) { this.dateCreation = dateCreation; }
 
-    public TypeMeuble getTypeMeuble() { return TypeMeuble; }
-    public void setTypeMeuble(TypeMeuble TypeMeuble) { this.TypeMeuble = TypeMeuble; }
+    public TypeMeuble getTypeMeuble() { return typeMeuble; }
+    public void setTypeMeuble(TypeMeuble typeMeuble) { this.typeMeuble = typeMeuble; }
 
+/*
     public List<Image> getImages() { return images; }
     public void setImages(List<Image> images) { this.images = images; }
 
     public Image getImage() { return image; }
     public void setImage(Image image) { this.image = image; }
+*/
 
     public String getImagePath() { return imagePath; }
     public void setImagePath(String imagePath) { this.imagePath = imagePath; }

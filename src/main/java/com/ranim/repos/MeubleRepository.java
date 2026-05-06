@@ -22,8 +22,8 @@ public interface MeubleRepository extends JpaRepository<Meuble, Long> {
 	 List<Meuble> findByNom(String nom, Double prix);*/
 	 @Query("select v from Meuble v where v.nomMeuble like %:nom% and v.prixMeuble > :prix")
 	 List<Meuble> findByNomPrix(@Param("nom") String nom, @Param("prix") Double prix);
-	 @Query("select v from Meuble v where v.TypeMeuble = ?1")
-	 List<Meuble> findByTypeMeuble(TypeMeuble TypeMeuble);
+	 @Query("select v from Meuble v where v.typeMeuble = ?1")
+	 List<Meuble> findByTypeMeuble(TypeMeuble typeMeuble);
 	 List<Meuble> findByTypeMeubleIdTypeMeuble(Long id);
 	 List<Meuble> findByOrderByNomMeubleAsc();
 	 @Query("select v from Meuble v order by v.nomMeuble ASC, v.prixMeuble DESC")

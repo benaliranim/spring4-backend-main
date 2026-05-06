@@ -35,6 +35,7 @@ public class SecurityConfig {
 		}))
 		.authorizeHttpRequests(requests -> requests
 				.requestMatchers("/api/all/**").permitAll()
+				.requestMatchers("/health").permitAll()
 				.requestMatchers("/api/getbyid/**").permitAll()
 				.requestMatchers("/api/addmeuble/**").hasAnyAuthority("ADMIN")
 				.requestMatchers("/api/updatemeuble/**").hasAnyAuthority("ADMIN")

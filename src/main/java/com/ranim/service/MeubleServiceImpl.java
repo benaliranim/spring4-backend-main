@@ -36,11 +36,13 @@ public class MeubleServiceImpl implements MeubleService {
             v.setTypeMeuble(col);
         }
 
+/*
         if (v.getImage() != null && v.getImage().getIdImage() != null) {
             Image image = imageRepository.findById(v.getImage().getIdImage())
                 .orElseThrow(() -> new RuntimeException("Image introuvable"));
             v.setImage(image);
         }
+*/
 
         return MeubleRepository.save(v);
     }
@@ -65,6 +67,7 @@ public class MeubleServiceImpl implements MeubleService {
             existingMeuble.setTypeMeuble(col);
         }
 
+/*
         if (v.getImage() != null && v.getImage().getIdImage() != null) {
             Long oldImageId = existingMeuble.getImage() != null
                     ? existingMeuble.getImage().getIdImage()
@@ -79,6 +82,7 @@ public class MeubleServiceImpl implements MeubleService {
                 imageRepository.deleteById(oldImageId);
             }
         }
+*/
 
         return MeubleRepository.save(existingMeuble);
     }
@@ -104,9 +108,11 @@ public class MeubleServiceImpl implements MeubleService {
         }
         
         // 2️⃣ Supprimer les images liées en BD d'abord
+/*
         if (v.getImages() != null && !v.getImages().isEmpty()) {
             imageRepository.deleteAll(v.getImages());
         }
+*/
         
         // 3️⃣ Supprimer le Meuble
         MeubleRepository.deleteById(id);

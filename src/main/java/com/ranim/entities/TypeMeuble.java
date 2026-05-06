@@ -18,8 +18,8 @@ public class TypeMeuble {
 	private String descriptionTypeMeuble;
 
 	@JsonIgnore
-	@OneToMany(mappedBy = "TypeMeuble")
-	private List<Meuble> Meubles;
+	@OneToMany(mappedBy = "typeMeuble")
+	private List<Meuble> meubles;
 
 	public TypeMeuble() {
 	}
@@ -28,7 +28,7 @@ public class TypeMeuble {
 		this.idTypeMeuble = idTypeMeuble;
 		this.nomTypeMeuble = nomTypeMeuble;
 		this.descriptionTypeMeuble = descriptionTypeMeuble;
-		this.Meubles = Meubles;
+		this.meubles = meubles;
 	}
 
 	public TypeMeuble(Long idTypeMeuble, String nomTypeMeuble, String descriptionTypeMeuble) {
@@ -56,9 +56,9 @@ public class TypeMeuble {
 		this.descriptionTypeMeuble = descriptionTypeMeuble;
 	}
 	public List<Meuble> getMeubles() {
-		return Meubles;
-		}
-		public void setMeubles(List<Meuble> Meubles) {
-		this.Meubles = Meubles;
-		}
+		return meubles;
+	}
+	public void setMeubles(List<Meuble> meubles) {
+		this.meubles = meubles;
+	}
 }
